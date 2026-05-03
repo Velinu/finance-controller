@@ -7,15 +7,42 @@ datasource db {
   provider = "postgresql"
 }
 
+model Category {
+  id                  String                @id @default(uuid())
+  name                String                @unique
+  keywords            String[]
+  createdAt           DateTime              @default(now())
+  transactions        Transaction[]
+
+  @@map("categories")
+}
+
+model Transaction {
+  id          String    @id @default(uuid())
+  date        DateTime
+  description String
+  amount      Float
+  type        String
+  identifier  String    @unique
+  userId      String
+  categoryId  String?
+  createdAt   DateTime  @default(now())
+  category    Category? @relation(fields: [categoryId], references: [id])
+  user        User      @relation(fields: [userId], references: [id])
+
+  @@map("transactions")
+}
+
 model User {
-  id           String   @id @default(uuid())
+  id           String        @id @default(uuid())
   name         String
-  email        String   @unique
+  email        String        @unique
   passwordHash String?
-  googleId     String?  @unique
+  googleId     String?       @unique
   refreshToken String?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  Transactions Transaction[]
 
   @@map("users")
 }

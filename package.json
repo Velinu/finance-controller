@@ -7,12 +7,15 @@
     "apps/frontend"
   ],
   "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
+    "natural": "^8.1.1",
     "pg": "^8.20.0",
     "zod": "^4.4.1"
   },
   "devDependencies": {
+    "@types/natural": "^5.1.5",
     "prisma": "^7.8.0"
   }
 }

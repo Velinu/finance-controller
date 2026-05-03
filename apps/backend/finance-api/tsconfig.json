@@ -13,12 +13,11 @@
     "target": "ES2023",
     "sourceMap": true,
     "outDir": "./dist",
+    "baseUrl": ".",
     "paths": {
-      "*": ["./*"],
-
-      // Every other path now has an explicit common prefix:
-      "@app/*": ["./app/*"],
-      "@lib/*": ["./lib/*"],
+      "src/*": ["./src/*"],
+      "prisma/*": ["./prisma/*"],
+      "generated/*": ["./generated/*"],
     },
     "incremental": true,
     "skipLibCheck": true,
@@ -27,6 +26,6 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
-    "types": ["jest", "node"]
+    "types": ["jest", "node", "multer"]
   }
 }
