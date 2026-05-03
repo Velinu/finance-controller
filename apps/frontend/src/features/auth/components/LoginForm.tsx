@@ -17,6 +17,7 @@ export function LoginForm() {
 
   const { register, handleSubmit, formState: { errors } } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
+    defaultValues: { email: '', password: '' },
   });
 
   useEffect(() => {
@@ -25,15 +26,20 @@ export function LoginForm() {
     }
   }, [searchParams]);
 
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleSubmit((data) => login(data))(e as any);
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-background">
-      <Card className="w-[400px]">
+      <Card className="w-100">
         <CardHeader className="text-center">
           <div className="text-3xl mb-2">💜</div>
           <CardTitle className="text-2xl">Finance Controller</CardTitle>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit((data) => login(data))} className="space-y-4">
+          <form onSubmit={onSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input id="email" type="email" {...register('email')} />
