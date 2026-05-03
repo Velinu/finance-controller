@@ -1,10 +1,6 @@
-import {
-  ConflictException,
-  Injectable,
-  NotFoundException,
-} from 'node_modules/@nestjs/common';
 import { PrismaService } from 'prisma/prisma.service';
 import { ErrorMessages } from '../common/constants/error-messages';
+import { BadRequestException, Injectable } from '@nestjs/common';
 
 @Injectable()
 export class UsersService {
@@ -18,7 +14,8 @@ export class UsersService {
 
   async findByEmailOrElseThrow(email: string) {
     const user = await this.prisma.user.findUnique({ where: { email } });
-    if (!user) throw new NotFoundException(ErrorMessages.USER_EMAIL_NOT_FOUND);
+    if (!user)
+      throw new BadRequestException(ErrorMessages.USER_EMAIL_NOT_FOUND);
     return user;
   }
 
@@ -37,7 +34,7 @@ export class UsersService {
     const existing = await this.findByEmail(data.email);
 
     if (existing) {
-      throw new ConflictException(ErrorMessages.USER_EMAIL_ALREADY_IN_USE);
+      throw new BadRequestException(ErrorMessages.USER_EMAIL_ALREADY_IN_USE);
     }
 
     return this.prisma.user.create({
