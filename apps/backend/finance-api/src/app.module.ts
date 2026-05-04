@@ -8,6 +8,7 @@ import { PrismaModule } from 'prisma/prisma.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { CategoriesModule } from './categories/categories.module';
 import { AiModule } from './ai/ai.module';
+import { InsightsModule } from './insights/insights.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { AiModule } from './ai/ai.module';
     TransactionsModule,
     CategoriesModule,
     AiModule,
+    InsightsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

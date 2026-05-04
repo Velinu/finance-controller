@@ -46,6 +46,15 @@ export class TransactionsService {
     };
   }
 
+  async getAllByUser(userId: string) {
+    return await this.prisma.transaction.findMany({
+      where: {
+        userId,
+      },
+      include: { category: true },
+    });
+  }
+
   async getKpi(userId: string) {
     const [income, expense] = await Promise.all([
       this.prisma.transaction.aggregate({
@@ -83,7 +92,8 @@ export class TransactionsService {
   private normalizeRows(rows: NubankCSVRow[]): NubankTransaction[] {
     return rows.map((row) => {
       const amount = parseFloat(row.Valor.replace(',', '.'));
-      const date = dayjs(row.Data, 'DD/MM/YYYY').toDate();
+      const formats = ['DD/MM/YYYY', 'YYYY-MM-DD', 'MM-DD-YYYY', 'DD-MM-YYYY'];
+      const date = dayjs(row.Data, formats, true).toDate();
 
       return {
         date: date,

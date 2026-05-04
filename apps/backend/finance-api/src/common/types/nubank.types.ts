@@ -10,5 +10,5 @@ export interface NubankTransaction {
   amount: number;
   identifier: string;
   description: string;
-  type: 'income' | 'expense';
+  type: string;
 }
